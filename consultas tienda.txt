@@ -1,0 +1,26 @@
+Consultas BDD Tienda | García - Rosales - 7mo 2da Prog.
+
+Contraseña: Colito77.
+
+SELECT * FROM productos;
+
+SELECT * FROM productos WHERE nombre = 'Jeans';
+
+SELECT * FROM productos WHERE nombre LIKE 'S%';
+
+SELECT nombre, precio FROM productos WHERE precio > 220000;
+
+SELECT AVG(precio) AS precio_medio FROM productos WHERE nombre LIKE 'Silla%';
+
+ALTER TABLE productos ADD categoria VARCHAR(50);
+
+UPDATE productos SET categoria = 'Ropa' WHERE codigo IN (1,3,4);
+UPDATE productos SET categoria = 'Calzado' WHERE codigo = 2;
+UPDATE productos SET categoria = 'Hogar' WHERE codigo = 5;
+UPDATE productos SET categoria = 'Accesorios' WHERE codigo IN (6,7,10);
+UPDATE productos SET categoria = 'Electrónica' WHERE codigo = 8;
+UPDATE productos SET categoria = 'Perfumería' WHERE codigo = 9;
+
+SELECT DISTINCT categoria FROM productos;
+
+SELECT categoria, COUNT(*) AS cantidad_productos FROM productos GROUP BY categoria;
